@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>mod_hxtheme</name>
+	<author>Webastyczny</author>
+	<copyright>(C) 2026 Webastyczny</copyright>
+	<version>1.0.2</version>
+	<creationDate>2026-12</creationDate>
+	<license>GNU General Public License version 2 or later</license>
+	<description>MOD_HXTHEME_DESC</description>
+	<namespace path="src">Hx\Module\HxTheme</namespace>
+	<files>
+		<folder module="mod_hxtheme">services</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<media destination="mod_hxtheme" folder="media">
+		<folder>css</folder>
+		<folder>js</folder>
+	</media>
+	<config>
+		<fields name="params">
+			<fieldset name="advanced">
+				<field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout" />
+				<field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

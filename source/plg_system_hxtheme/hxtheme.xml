@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_hxtheme</name>
+	<author>Webastyczny</author>
+	<copyright>(C) 2026 Webastyczny</copyright>
+	<version>1.0.2</version>
+	<creationDate>2026-12</creationDate>
+	<license>GNU General Public License version 2 or later</license>
+	<description>PLG_SYSTEM_HXTHEME_DESC</description>
+	<namespace path="src">Hx\Plugin\System\HxTheme</namespace>
+	<files>
+		<folder plugin="hxtheme">services</folder>
+		<folder>language</folder>
+		<folder>src</folder>
+	</files>
+	<media destination="plg_system_hxtheme" folder="media">
+		<folder>js</folder>
+	</media>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" addfieldprefix="Hx\Plugin\System\HxTheme\Field">
+				<field name="default_theme" type="list" default="light" label="PLG_SYSTEM_HXTHEME_DEFAULT" description="PLG_SYSTEM_HXTHEME_DEFAULT_DESC">
+					<option value="light">PLG_SYSTEM_HXTHEME_THEME_LIGHT</option>
+					<option value="auto">PLG_SYSTEM_HXTHEME_DEFAULT_AUTO</option>
+					<option value="dark">PLG_SYSTEM_HXTHEME_THEME_DARK</option>
+					<option value="contrast">PLG_SYSTEM_HXTHEME_THEME_CONTRAST</option>
+					<option value="custom">PLG_SYSTEM_HXTHEME_THEME_CUSTOM</option>
+				</field>
+				<field name="enable_dark" type="radio" layout="joomla.form.field.radio.switcher" default="1" filter="integer" label="PLG_SYSTEM_HXTHEME_THEME_DARK" description="PLG_SYSTEM_HXTHEME_DARK_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="enable_contrast" type="radio" layout="joomla.form.field.radio.switcher" default="1" filter="integer" label="PLG_SYSTEM_HXTHEME_THEME_CONTRAST">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="contrast_scheme" type="list" default="yellow-black" label="PLG_SYSTEM_HXTHEME_SCHEME" showon="enable_contrast:1">
+					<option value="yellow-black">PLG_SYSTEM_HXTHEME_SCHEME_YELLOW_BLACK</option>
+					<option value="black-yellow">PLG_SYSTEM_HXTHEME_SCHEME_BLACK_YELLOW</option>
+					<option value="white-black">PLG_SYSTEM_HXTHEME_SCHEME_WHITE_BLACK</option>
+				</field>
+				<field name="enable_custom" type="radio" layout="joomla.form.field.radio.switcher" default="0" filter="integer" label="PLG_SYSTEM_HXTHEME_THEME_CUSTOM" description="PLG_SYSTEM_HXTHEME_CUSTOM_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="custom_bg" type="color" default="#1b2430" filter="color" label="PLG_SYSTEM_HXTHEME_CUSTOM_BG" showon="enable_custom:1" />
+				<field name="custom_text" type="color" default="#f2f4f7" filter="color" label="PLG_SYSTEM_HXTHEME_CUSTOM_TEXT" showon="enable_custom:1" />
+				<field name="custom_accent" type="color" default="#ffb454" filter="color" label="PLG_SYSTEM_HXTHEME_CUSTOM_ACCENT" showon="enable_custom:1" />
+			</fieldset>
+			<fieldset name="switch" label="PLG_SYSTEM_HXTHEME_FIELDSET_SWITCH" addfieldprefix="Hx\Plugin\System\HxTheme\Field">
+				<field name="display" type="list" default="icon_label" label="PLG_SYSTEM_HXTHEME_DISPLAY" description="PLG_SYSTEM_HXTHEME_DISPLAY_DESC">
+					<option value="icon_label">PLG_SYSTEM_HXTHEME_DISPLAY_ICON_LABEL</option>
+					<option value="icon">PLG_SYSTEM_HXTHEME_DISPLAY_ICON</option>
+					<option value="label">PLG_SYSTEM_HXTHEME_DISPLAY_LABEL</option>
+				</field>
+				<field name="labels" type="labels" label="PLG_SYSTEM_HXTHEME_LABELS" description="PLG_SYSTEM_HXTHEME_LABELS_DESC" />
+				<field name="icon_light" type="icon" theme="light" label="PLG_SYSTEM_HXTHEME_ICON_LIGHT" description="PLG_SYSTEM_HXTHEME_ICON_DESC" />
+				<field name="icon_dark" type="icon" theme="dark" label="PLG_SYSTEM_HXTHEME_ICON_DARK" />
+				<field name="icon_contrast" type="icon" theme="contrast" label="PLG_SYSTEM_HXTHEME_ICON_CONTRAST" />
+				<field name="icon_custom" type="icon" theme="custom" label="PLG_SYSTEM_HXTHEME_ICON_CUSTOM" />
+				<field name="icon_tint" type="radio" layout="joomla.form.field.radio.switcher" default="1" filter="integer" label="PLG_SYSTEM_HXTHEME_TINT" description="PLG_SYSTEM_HXTHEME_TINT_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="css_class" type="cssclass" default="" label="PLG_SYSTEM_HXTHEME_CLASS" description="PLG_SYSTEM_HXTHEME_CLASS_DESC" />
+			</fieldset>
+			<fieldset name="site" label="PLG_SYSTEM_HXTHEME_FIELDSET_SITE">
+				<field name="logo_mode" type="list" default="keep" label="PLG_SYSTEM_HXTHEME_LOGO" description="PLG_SYSTEM_HXTHEME_LOGO_DESC">
+					<option value="keep">PLG_SYSTEM_HXTHEME_LOGO_KEEP</option>
+					<option value="white">PLG_SYSTEM_HXTHEME_LOGO_WHITE</option>
+					<option value="own">PLG_SYSTEM_HXTHEME_LOGO_OWN</option>
+				</field>
+				<field name="logo_image" type="media" label="PLG_SYSTEM_HXTHEME_LOGO_IMAGE" showon="logo_mode:own" />
+				<field name="exclude_css" type="textarea" rows="4" default="" filter="string" label="PLG_SYSTEM_HXTHEME_EXCLUDE" description="PLG_SYSTEM_HXTHEME_EXCLUDE_DESC" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

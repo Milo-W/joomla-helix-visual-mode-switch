@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+	<name>pkg_hxtheme</name>
+	<packagename>hxtheme</packagename>
+	<author>Webastyczny</author>
+	<copyright>(C) 2026 Webastyczny</copyright>
+	<version>1.0.2</version>
+	<creationDate>2026-12</creationDate>
+	<license>GNU General Public License version 2 or later</license>
+	<description>PKG_HXTHEME_DESC</description>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<file type="plugin" id="hxtheme" group="system">plg_system_hxtheme.zip</file>
+		<file type="module" id="mod_hxtheme" client="site">mod_hxtheme.zip</file>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/pkg_hxtheme.sys.ini</language>
+		<language tag="pl-PL">pl-PL/pkg_hxtheme.sys.ini</language>
+	</languages>
+</extension>
